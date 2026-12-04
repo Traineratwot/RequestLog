@@ -1,10 +1,10 @@
 <?php
 
-namespace Fandeco\RequestLog\Filament;
+namespace Traineratwot\RequestLog\Filament;
 
-use Fandeco\RequestLog\Filament\Resources\RequestLogResource;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use Traineratwot\RequestLog\Filament\Resources\RequestLogResource;
 
 class RequestLogPlugin implements Plugin
 {
@@ -15,7 +15,7 @@ class RequestLogPlugin implements Plugin
 
     public function getId(): string
     {
-        return 'fandeco-request-log';
+        return 'traineratwot-request-log';
     }
 
     public function register(Panel $panel): void

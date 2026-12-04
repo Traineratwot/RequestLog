@@ -1,9 +1,9 @@
 <?php
 
-namespace Fandeco\RequestLog\Tests\Fixtures;
+namespace Traineratwot\RequestLog\Tests\Fixtures;
 
-use Fandeco\RequestLog\Models\Concerns\HasRequestLogs;
 use Illuminate\Database\Eloquent\Model;
+use Traineratwot\RequestLog\Models\Concerns\HasRequestLogs;
 
 class RequestLogSubject extends Model
 {

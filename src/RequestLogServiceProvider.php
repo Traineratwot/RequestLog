@@ -1,18 +1,18 @@
 <?php
 
-namespace Fandeco\RequestLog;
+namespace Traineratwot\RequestLog;
 
-use Fandeco\RequestLog\Console\PruneRequestLogsCommand;
-use Fandeco\RequestLog\Export\RequestLogExporter;
-use Fandeco\RequestLog\Http\OutgoingRequestLogger;
-use Fandeco\RequestLog\Support\BodySanitizer;
-use Fandeco\RequestLog\Support\RequestLogContext;
-use Fandeco\RequestLog\Support\RequestLogErrorReporter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\ServiceProvider;
+use Traineratwot\RequestLog\Console\PruneRequestLogsCommand;
+use Traineratwot\RequestLog\Export\RequestLogExporter;
+use Traineratwot\RequestLog\Http\OutgoingRequestLogger;
+use Traineratwot\RequestLog\Support\BodySanitizer;
+use Traineratwot\RequestLog\Support\RequestLogContext;
+use Traineratwot\RequestLog\Support\RequestLogErrorReporter;
 
 class RequestLogServiceProvider extends ServiceProvider
 {

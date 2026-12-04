@@ -1,8 +1,8 @@
 <?php
 
-use Fandeco\RequestLog\Http\Middleware\RequestLogMiddleware;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Traineratwot\RequestLog\Http\Middleware\RequestLogMiddleware;
 
 Route::redirect('/', '/admin');
 

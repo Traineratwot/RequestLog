@@ -1,9 +1,9 @@
 <?php
 
-namespace Fandeco\RequestLog\Models\Concerns;
+namespace Traineratwot\RequestLog\Models\Concerns;
 
-use Fandeco\RequestLog\RequestLogFactory;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Traineratwot\RequestLog\RequestLogFactory;
 
 trait HasRequestLogs
 {

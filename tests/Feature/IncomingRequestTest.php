@@ -1,13 +1,13 @@
 <?php
 
-namespace Fandeco\RequestLog\Tests\Feature;
+namespace Traineratwot\RequestLog\Tests\Feature;
 
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Http\Middleware\RequestLogMiddleware;
-use Fandeco\RequestLog\Models\RequestLog;
-use Fandeco\RequestLog\Tests\TestCase;
 use Illuminate\Support\Facades\Route;
 use RuntimeException;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Http\Middleware\RequestLogMiddleware;
+use Traineratwot\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Tests\TestCase;
 
 class IncomingRequestTest extends TestCase
 {

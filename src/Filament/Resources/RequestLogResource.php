@@ -1,16 +1,16 @@
 <?php
 
-namespace Fandeco\RequestLog\Filament\Resources;
+namespace Traineratwot\RequestLog\Filament\Resources;
 
 use BackedEnum;
-use Fandeco\RequestLog\Filament\Resources\Pages\ListRequestLogs;
-use Fandeco\RequestLog\Filament\Resources\Schemas\RequestLogForm;
-use Fandeco\RequestLog\Filament\Resources\Tables\RequestLogsTable;
-use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Traineratwot\RequestLog\Filament\Resources\Pages\ListRequestLogs;
+use Traineratwot\RequestLog\Filament\Resources\Schemas\RequestLogForm;
+use Traineratwot\RequestLog\Filament\Resources\Tables\RequestLogsTable;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogResource extends Resource
 {

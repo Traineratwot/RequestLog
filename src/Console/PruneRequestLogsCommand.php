@@ -1,9 +1,9 @@
 <?php
 
-namespace Fandeco\RequestLog\Console;
+namespace Traineratwot\RequestLog\Console;
 
-use Fandeco\RequestLog\RequestLogFactory;
 use Illuminate\Console\Command;
+use Traineratwot\RequestLog\RequestLogFactory;
 
 class PruneRequestLogsCommand extends Command
 {

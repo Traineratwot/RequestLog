@@ -1,9 +1,9 @@
 <?php
 
-namespace Fandeco\RequestLog\Tests\Fixtures;
+namespace Traineratwot\RequestLog\Tests\Fixtures;
 
-use Fandeco\RequestLog\Export\Contracts\ReportExporter;
-use Fandeco\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Export\Contracts\ReportExporter;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class CustomReportExporter implements ReportExporter
 {

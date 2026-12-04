@@ -1,9 +1,9 @@
 <?php
 
-namespace Fandeco\RequestLog\Export\Concerns;
+namespace Traineratwot\RequestLog\Export\Concerns;
 
-use Fandeco\RequestLog\Models\RequestLog;
 use Stringable;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 trait FormatsLogData
 {

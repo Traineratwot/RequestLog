@@ -1,11 +1,11 @@
 <?php
 
-namespace Fandeco\RequestLog\Filament\Resources\Pages;
+namespace Traineratwot\RequestLog\Filament\Resources\Pages;
 
-use Fandeco\RequestLog\Filament\Resources\RequestLogResource;
 use Filament\Actions\Action;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Support\Icons\Heroicon;
+use Traineratwot\RequestLog\Filament\Resources\RequestLogResource;
 
 class ListRequestLogs extends ListRecords
 {

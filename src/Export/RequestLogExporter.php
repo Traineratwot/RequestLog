@@ -1,11 +1,11 @@
 <?php
 
-namespace Fandeco\RequestLog\Export;
+namespace Traineratwot\RequestLog\Export;
 
-use Fandeco\RequestLog\Export\Contracts\ReportExporter;
-use Fandeco\RequestLog\Export\Contracts\RequestExporter;
-use Fandeco\RequestLog\Models\RequestLog;
 use InvalidArgumentException;
+use Traineratwot\RequestLog\Export\Contracts\ReportExporter;
+use Traineratwot\RequestLog\Export\Contracts\RequestExporter;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogExporter
 {

@@ -1,15 +1,15 @@
 <?php
 
-namespace Fandeco\RequestLog\Http\Middleware;
+namespace Traineratwot\RequestLog\Http\Middleware;
 
 use Closure;
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\RequestLogFactory;
-use Fandeco\RequestLog\Support\RequestLogErrorReporter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\RequestLogFactory;
+use Traineratwot\RequestLog\Support\RequestLogErrorReporter;
 
 class RequestLogMiddleware
 {

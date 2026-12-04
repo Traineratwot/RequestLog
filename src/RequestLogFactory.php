@@ -1,10 +1,10 @@
 <?php
 
-namespace Fandeco\RequestLog;
+namespace Traineratwot\RequestLog;
 
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Models\RequestLog;
 use InvalidArgumentException;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogFactory
 {

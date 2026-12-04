@@ -1,6 +1,6 @@
 <?php
 
-namespace Fandeco\RequestLog\Export;
+namespace Traineratwot\RequestLog\Export;
 
 enum ReportFormat: string
 {

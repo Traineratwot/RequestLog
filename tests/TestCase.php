@@ -1,10 +1,10 @@
 <?php
 
-namespace Fandeco\RequestLog\Tests;
+namespace Traineratwot\RequestLog\Tests;
 
-use Fandeco\RequestLog\RequestLogServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Orchestra\Testbench\TestCase as Orchestra;
+use Traineratwot\RequestLog\RequestLogServiceProvider;
 
 abstract class TestCase extends Orchestra
 {

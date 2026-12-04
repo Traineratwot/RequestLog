@@ -1,6 +1,6 @@
 <?php
 
-namespace Fandeco\RequestLog\Support;
+namespace Traineratwot\RequestLog\Support;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Context;

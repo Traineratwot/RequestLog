@@ -1,11 +1,11 @@
 <?php
 
-namespace Fandeco\RequestLog\Filament\RelationManagers;
+namespace Traineratwot\RequestLog\Filament\RelationManagers;
 
-use Fandeco\RequestLog\Filament\Resources\RequestLogResource;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Traineratwot\RequestLog\Filament\Resources\RequestLogResource;
 
 class RequestLogRelationManager extends RelationManager
 {

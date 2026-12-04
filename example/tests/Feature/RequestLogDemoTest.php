@@ -4,14 +4,14 @@ namespace Tests\Feature;
 
 use App\Filament\Pages\Dashboard;
 use App\Models\User;
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Tests\TestCase;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogDemoTest extends TestCase
 {

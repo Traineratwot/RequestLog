@@ -1,10 +1,10 @@
 <?php
 
-use Fandeco\RequestLog\Export\BitrixReportExporter;
-use Fandeco\RequestLog\Export\CurlRequestExporter;
-use Fandeco\RequestLog\Export\MarkdownReportExporter;
-use Fandeco\RequestLog\Models\RequestLog;
-use Fandeco\RequestLog\Policies\RequestLogPolicy;
+use Traineratwot\RequestLog\Export\BitrixReportExporter;
+use Traineratwot\RequestLog\Export\CurlRequestExporter;
+use Traineratwot\RequestLog\Export\MarkdownReportExporter;
+use Traineratwot\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Policies\RequestLogPolicy;
 
 return [
     'enabled' => env('REQUEST_LOG_ENABLED', true),

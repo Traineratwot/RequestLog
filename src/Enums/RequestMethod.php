@@ -1,6 +1,6 @@
 <?php
 
-namespace Fandeco\RequestLog\Enums;
+namespace Traineratwot\RequestLog\Enums;
 
 enum RequestMethod: string
 {

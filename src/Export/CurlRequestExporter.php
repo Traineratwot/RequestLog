@@ -1,10 +1,10 @@
 <?php
 
-namespace Fandeco\RequestLog\Export;
+namespace Traineratwot\RequestLog\Export;
 
-use Fandeco\RequestLog\Export\Concerns\FormatsLogData;
-use Fandeco\RequestLog\Export\Contracts\RequestExporter;
-use Fandeco\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Export\Concerns\FormatsLogData;
+use Traineratwot\RequestLog\Export\Contracts\RequestExporter;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class CurlRequestExporter implements RequestExporter
 {

@@ -1,18 +1,18 @@
 <?php
 
-namespace Fandeco\RequestLog\Models;
+namespace Traineratwot\RequestLog\Models;
 
-use Fandeco\RequestLog\Enums\RequestMethod;
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Export\ReportFormat;
-use Fandeco\RequestLog\Export\RequestLogExporter;
-use Fandeco\RequestLog\Support\BodySanitizer;
-use Fandeco\RequestLog\Support\RequestLogContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Json;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Traineratwot\RequestLog\Enums\RequestMethod;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Export\ReportFormat;
+use Traineratwot\RequestLog\Export\RequestLogExporter;
+use Traineratwot\RequestLog\Support\BodySanitizer;
+use Traineratwot\RequestLog\Support\RequestLogContext;
 
 class RequestLog extends Model
 {

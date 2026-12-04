@@ -1,9 +1,9 @@
 <?php
 
-namespace Fandeco\RequestLog\Policies;
+namespace Traineratwot\RequestLog\Policies;
 
-use Fandeco\RequestLog\Models\RequestLog;
 use Illuminate\Contracts\Auth\Access\Authorizable;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogPolicy
 {

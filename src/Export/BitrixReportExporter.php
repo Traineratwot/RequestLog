@@ -1,10 +1,10 @@
 <?php
 
-namespace Fandeco\RequestLog\Export;
+namespace Traineratwot\RequestLog\Export;
 
-use Fandeco\RequestLog\Export\Concerns\FormatsLogData;
-use Fandeco\RequestLog\Export\Contracts\ReportExporter;
-use Fandeco\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Export\Concerns\FormatsLogData;
+use Traineratwot\RequestLog\Export\Contracts\ReportExporter;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class BitrixReportExporter implements ReportExporter
 {

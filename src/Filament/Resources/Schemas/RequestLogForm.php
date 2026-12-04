@@ -1,16 +1,16 @@
 <?php
 
-namespace Fandeco\RequestLog\Filament\Resources\Schemas;
+namespace Traineratwot\RequestLog\Filament\Resources\Schemas;
 
-use Fandeco\RequestLog\Export\ReportFormat;
-use Fandeco\RequestLog\Filament\Actions\RequestLogExportActions;
-use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Forms\Components\CodeEditor;
 use Filament\Forms\Components\CodeEditor\Enums\Language;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Casts\Json;
+use Traineratwot\RequestLog\Export\ReportFormat;
+use Traineratwot\RequestLog\Filament\Actions\RequestLogExportActions;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogForm
 {

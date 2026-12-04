@@ -1,15 +1,15 @@
 <?php
 
-namespace Fandeco\RequestLog\Tests\Feature;
+namespace Traineratwot\RequestLog\Tests\Feature;
 
-use Fandeco\RequestLog\Enums\RequestMethod;
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Models\RequestLog;
-use Fandeco\RequestLog\Tests\Fixtures\RequestLogSubject;
-use Fandeco\RequestLog\Tests\TestCase;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
+use Traineratwot\RequestLog\Enums\RequestMethod;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Tests\Fixtures\RequestLogSubject;
+use Traineratwot\RequestLog\Tests\TestCase;
 
 class OutgoingRequestTest extends TestCase
 {

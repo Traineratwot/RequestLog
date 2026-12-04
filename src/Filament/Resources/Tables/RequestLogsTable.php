@@ -1,12 +1,7 @@
 <?php
 
-namespace Fandeco\RequestLog\Filament\Resources\Tables;
+namespace Traineratwot\RequestLog\Filament\Resources\Tables;
 
-use Fandeco\RequestLog\Enums\RequestMethod;
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Export\ReportFormat;
-use Fandeco\RequestLog\Filament\Actions\RequestLogExportActions;
-use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
@@ -20,6 +15,11 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Traineratwot\RequestLog\Enums\RequestMethod;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Export\ReportFormat;
+use Traineratwot\RequestLog\Filament\Actions\RequestLogExportActions;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogsTable
 {

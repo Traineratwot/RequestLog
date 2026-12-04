@@ -1,20 +1,20 @@
 <?php
 
-namespace Fandeco\RequestLog\Tests\Feature;
+namespace Traineratwot\RequestLog\Tests\Feature;
 
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Filament\RequestLogPlugin;
-use Fandeco\RequestLog\Filament\Resources\Pages\ListRequestLogs;
-use Fandeco\RequestLog\Filament\Resources\RequestLogResource;
-use Fandeco\RequestLog\Models\RequestLog;
-use Fandeco\RequestLog\Tests\Fixtures\RequestLogSubject;
-use Fandeco\RequestLog\Tests\TestCase;
 use Filament\Panel;
 use Filament\Schemas\Schema as FilamentSchema;
 use Filament\Tables\Table;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Filament\RequestLogPlugin;
+use Traineratwot\RequestLog\Filament\Resources\Pages\ListRequestLogs;
+use Traineratwot\RequestLog\Filament\Resources\RequestLogResource;
+use Traineratwot\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Tests\Fixtures\RequestLogSubject;
+use Traineratwot\RequestLog\Tests\TestCase;
 
 class ContextAndMaintenanceTest extends TestCase
 {

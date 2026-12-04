@@ -2,13 +2,13 @@
 
 namespace App\Filament\Pages;
 
-use Fandeco\RequestLog\Filament\Resources\RequestLogResource;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Http;
 use Throwable;
+use Traineratwot\RequestLog\Filament\Resources\RequestLogResource;
 
 class Dashboard extends BaseDashboard
 {

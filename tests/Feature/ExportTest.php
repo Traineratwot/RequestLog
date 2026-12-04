@@ -1,15 +1,15 @@
 <?php
 
-namespace Fandeco\RequestLog\Tests\Feature;
+namespace Traineratwot\RequestLog\Tests\Feature;
 
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Export\ReportFormat;
-use Fandeco\RequestLog\Export\RequestLogExporter;
-use Fandeco\RequestLog\Filament\Actions\RequestLogExportActions;
-use Fandeco\RequestLog\Models\RequestLog;
-use Fandeco\RequestLog\Tests\Fixtures\CustomReportExporter;
-use Fandeco\RequestLog\Tests\Fixtures\CustomRequestExporter;
-use Fandeco\RequestLog\Tests\TestCase;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Export\ReportFormat;
+use Traineratwot\RequestLog\Export\RequestLogExporter;
+use Traineratwot\RequestLog\Filament\Actions\RequestLogExportActions;
+use Traineratwot\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Tests\Fixtures\CustomReportExporter;
+use Traineratwot\RequestLog\Tests\Fixtures\CustomRequestExporter;
+use Traineratwot\RequestLog\Tests\TestCase;
 
 class ExportTest extends TestCase
 {

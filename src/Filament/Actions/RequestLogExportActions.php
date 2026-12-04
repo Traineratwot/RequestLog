@@ -1,14 +1,14 @@
 <?php
 
-namespace Fandeco\RequestLog\Filament\Actions;
+namespace Traineratwot\RequestLog\Filament\Actions;
 
-use Fandeco\RequestLog\Export\ReportFormat;
-use Fandeco\RequestLog\Export\RequestLogExporter;
-use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Js;
+use Traineratwot\RequestLog\Export\ReportFormat;
+use Traineratwot\RequestLog\Export\RequestLogExporter;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogExportActions
 {

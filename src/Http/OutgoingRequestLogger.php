@@ -1,11 +1,7 @@
 <?php
 
-namespace Fandeco\RequestLog\Http;
+namespace Traineratwot\RequestLog\Http;
 
-use Fandeco\RequestLog\Enums\RequestType;
-use Fandeco\RequestLog\Models\RequestLog;
-use Fandeco\RequestLog\RequestLogFactory;
-use Fandeco\RequestLog\Support\RequestLogErrorReporter;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Promise\PromiseInterface;
@@ -14,6 +10,10 @@ use Illuminate\Support\Str;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Throwable;
+use Traineratwot\RequestLog\Enums\RequestType;
+use Traineratwot\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\RequestLogFactory;
+use Traineratwot\RequestLog\Support\RequestLogErrorReporter;
 
 class OutgoingRequestLogger
 {

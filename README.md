@@ -1,6 +1,6 @@
 # RequestLog
 
-Composer-пакет для Laravel 13, который сохраняет входящие и исходящие HTTP-запросы в базу данных. Включает middleware для входящих запросов, макрос `Http::withLog()`, Eloquent-модель, команду очистки и необязательный ресурс для Filament 5.
+Composer-пакет для Laravel 11–13, который сохраняет входящие и исходящие HTTP-запросы в базу данных. Включает middleware для входящих запросов, макрос `Http::withLog()`, Eloquent-модель, команду очистки и необязательный ресурс для Filament 4 или 5.
 
 ## Возможности
 
@@ -17,14 +17,14 @@ Composer-пакет для Laravel 13, который сохраняет вхо�
 
 ## Требования
 
-- PHP 8.4+;
-- Laravel 13;
-- Filament 5.12+ только для административного ресурса.
+- PHP 8.2+;
+- Laravel 11, 12 или 13;
+- Filament 4 или 5 только для административного ресурса.
 
 ## Установка
 
 ```bash
-composer require fandeco/request-log
+composer require traineratwot/requestlog
 php artisan vendor:publish --tag=request-log-config
 php artisan migrate
 ```
@@ -45,12 +45,12 @@ Service provider и миграция регистрируются автомат
         }
     ],
     "require": {
-        "fandeco/request-log": "*@dev"
+        "traineratwot/requestlog": "*@dev"
     }
 }
 ```
 
-Затем выполните `composer update fandeco/request-log --with-dependencies`.
+Затем выполните `composer update traineratwot/requestlog --with-dependencies`.
 
 ## Исходящие запросы
 
@@ -76,7 +76,7 @@ Http::withLog($order)->post('https://api.example.com/orders', $payload);
 Либо через контекст, который корректно восстанавливается после вложенных вызовов:
 
 ```php
-use Fandeco\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 RequestLog::forSubject($order, function () use ($payload): void {
     Http::withLog()->post('https://api.example.com/orders', $payload);
@@ -88,8 +88,8 @@ RequestLog::forSubject($order, function () use ($payload): void {
 Сервис `RequestLogExporter` формирует cURL-команду и отчёт по сохранённой записи:
 
 ```php
-use Fandeco\RequestLog\Export\ReportFormat;
-use Fandeco\RequestLog\Export\RequestLogExporter;
+use Traineratwot\RequestLog\Export\ReportFormat;
+use Traineratwot\RequestLog\Export\RequestLogExporter;
 
 $exporter = app(RequestLogExporter::class);
 
@@ -110,7 +110,7 @@ $bitrix = $requestLog->generateBugReport(ReportFormat::Bitrix);
 
 ### Замена экспортёров
 
-Экспортёр запроса реализует `Fandeco\RequestLog\Export\Contracts\RequestExporter`, экспортёр отчёта — `ReportExporter`. Оба интерфейса содержат метод `export(RequestLog $requestLog): string`.
+Экспортёр запроса реализует `Traineratwot\RequestLog\Export\Contracts\RequestExporter`, экспортёр отчёта — `ReportExporter`. Оба интерфейса содержат метод `export(RequestLog $requestLog): string`.
 
 Свои классы подключаются в `config/request-log.php`:
 
@@ -129,7 +129,7 @@ $bitrix = $requestLog->generateBugReport(ReportFormat::Bitrix);
 Подключите `RequestLogMiddleware` только к нужной группе маршрутов:
 
 ```php
-use Fandeco\RequestLog\Http\Middleware\RequestLogMiddleware;
+use Traineratwot\RequestLog\Http\Middleware\RequestLogMiddleware;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(RequestLogMiddleware::class)->group(function (): void {
@@ -140,7 +140,7 @@ Route::middleware(RequestLogMiddleware::class)->group(function (): void {
 Для всех API-маршрутов добавьте middleware в `bootstrap/app.php`:
 
 ```php
-use Fandeco\RequestLog\Http\Middleware\RequestLogMiddleware;
+use Traineratwot\RequestLog\Http\Middleware\RequestLogMiddleware;
 use Illuminate\Foundation\Configuration\Middleware;
 
 ->withMiddleware(function (Middleware $middleware): void {
@@ -155,7 +155,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 Добавьте trait в модель предметной области:
 
 ```php
-use Fandeco\RequestLog\Models\Concerns\HasRequestLogs;
+use Traineratwot\RequestLog\Models\Concerns\HasRequestLogs;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
@@ -166,14 +166,14 @@ class Order extends Model
 $logs = $order->requestLogs;
 ```
 
-Relation manager для Filament доступен как `Fandeco\RequestLog\Filament\RelationManagers\RequestLogRelationManager`.
+Relation manager для Filament доступен как `Traineratwot\RequestLog\Filament\RelationManagers\RequestLogRelationManager`.
 
 ## Filament
 
 Добавьте plugin в panel provider:
 
 ```php
-use Fandeco\RequestLog\Filament\RequestLogPlugin;
+use Traineratwot\RequestLog\Filament\RequestLogPlugin;
 
 ->plugins([
     RequestLogPlugin::make(),
@@ -254,5 +254,3 @@ composer test
 ```
 
 Команда запускает Pint и интеграционные тесты PHPUnit/Testbench на SQLite.
-
-Обновление существующего шаблона описано в [docs/migrate-from-template.md](docs/migrate-from-template.md).

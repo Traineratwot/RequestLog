@@ -1,8 +1,8 @@
 <?php
 
-namespace Fandeco\RequestLog\Export\Contracts;
+namespace Traineratwot\RequestLog\Export\Contracts;
 
-use Fandeco\RequestLog\Models\RequestLog;
+use Traineratwot\RequestLog\Models\RequestLog;
 
 interface ReportExporter
 {
