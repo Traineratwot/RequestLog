@@ -1,0 +1,59 @@
+{
+    "name": "fandeco/request-log",
+    "description": "Incoming and outgoing HTTP request logging for Laravel, with an optional Filament panel.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "filament",
+        "http",
+        "logging"
+    ],
+    "require": {
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "^7.10",
+        "illuminate/console": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/support": "^13.0"
+    },
+    "require-dev": {
+        "filament/filament": "^5.12.4",
+        "laravel/pint": "^1.27",
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.5.33"
+    },
+    "suggest": {
+        "filament/filament": "Required to use the bundled Filament resource (^5.12)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Fandeco\\RequestLog\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fandeco\\RequestLog\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "pint",
+        "test:lint": "pint --test",
+        "test": [
+            "@test:lint",
+            "phpunit"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Fandeco\\RequestLog\\RequestLogServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

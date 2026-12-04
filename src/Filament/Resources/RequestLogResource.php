@@ -1,0 +1,76 @@
+<?php
+
+namespace Fandeco\RequestLog\Filament\Resources;
+
+use BackedEnum;
+use Fandeco\RequestLog\Filament\Resources\Pages\ListRequestLogs;
+use Fandeco\RequestLog\Filament\Resources\Schemas\RequestLogForm;
+use Fandeco\RequestLog\Filament\Resources\Tables\RequestLogsTable;
+use Fandeco\RequestLog\Models\RequestLog;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class RequestLogResource extends Resource
+{
+    protected static ?string $model = RequestLog::class;
+
+    protected static ?string $slug = 'dev/request-logs';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::DocumentArrowUp;
+
+    public static function getModel(): string
+    {
+        return config('request-log.model', RequestLog::class);
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('request-log::request-log.plural_label');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('request-log::request-log.label');
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        $group = config('request-log.filament.navigation_group', 'Metrics');
+
+        return $group ? __($group) : null;
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return config('request-log.filament.navigation_sort', 5000);
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return RequestLogForm::configure($schema);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return RequestLogForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return RequestLogsTable::table($table);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListRequestLogs::route('/'),
+        ];
+    }
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return [];
+    }
+}
