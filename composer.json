@@ -11,7 +11,7 @@
     ],
     "require": {
         "php": "^8.4",
-        "guzzlehttp/guzzle": "^7.10",
+        "guzzlehttp/guzzle": "^7.10|^8.0",
         "illuminate/console": "^13.0",
         "illuminate/database": "^13.0",
         "illuminate/http": "^13.0",

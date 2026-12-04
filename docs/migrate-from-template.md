@@ -153,6 +153,8 @@ $middleware->api(append: [RequestLogMiddleware::class]);
 
 По умолчанию дополнительно маскируются секреты и ограничивается запись бинарных ответов. Проверьте `hidden_headers`, `hidden_body_fields`, `incoming.except` и `outgoing.except` под проект.
 
+Форматирование `generateBugReport()` и `generateCurlCommand()` вынесено в `Fandeco\RequestLog\Export\RequestLogExporter`. `generateBugReport()` теперь по умолчанию возвращает Markdown; прежний BBCode доступен через `generateBugReport(ReportFormat::Bitrix)`. Классы экспорта можно заменить параметрами `exporters.request`, `exporters.report` и `exporters.bitrix_report`.
+
 ## 7. Проверить обновление
 
 ```bash
@@ -171,6 +173,7 @@ php artisan test
 2. Вызовите маршрут с `RequestLogMiddleware` и проверьте запись типа `input`.
 3. Проверьте, что `Authorization`, пароли и токены в записи заменены на `********`.
 4. Откройте `dev/request-logs` пользователем с `ViewAny:RequestLog` и проверьте просмотр записи и фильтры.
+5. Проверьте кнопку «Получить запрос» и оба варианта отчёта: Markdown и Bitrix (BBCode).
 
 Плановая очистка старых записей включается отдельно:
 

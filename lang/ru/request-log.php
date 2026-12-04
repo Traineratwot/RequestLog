@@ -3,6 +3,8 @@
 return [
     'label' => 'Лог запроса',
     'plural_label' => 'Логи запросов',
+    'navigation_group' => 'Метрики',
+    'report_title' => 'Отчёт об HTTP-запросе',
     'created_at' => 'Дата создания',
     'type' => 'Тип запроса',
     'method' => 'Метод',
@@ -20,10 +22,8 @@ return [
     'clear' => 'Очистить',
     'get_request' => 'Получить запрос',
     'get_report' => 'Получить отчёт',
-    'request_export_title' => 'HTTP-запрос',
-    'copy' => 'Копировать',
-    'copied' => 'Скопировано',
-    'close' => 'Закрыть',
+    'copied' => 'Скопировано в буфер обмена',
+    'copy_failed' => 'Не удалось скопировать в буфер обмена',
     'report_formats' => [
         'markdown' => 'Markdown',
         'bitrix' => 'Bitrix (BBCode)',

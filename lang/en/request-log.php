@@ -3,6 +3,8 @@
 return [
     'label' => 'Request log',
     'plural_label' => 'Request logs',
+    'navigation_group' => 'Metrics',
+    'report_title' => 'HTTP request report',
     'created_at' => 'Created at',
     'type' => 'Request type',
     'method' => 'Method',
@@ -20,10 +22,8 @@ return [
     'clear' => 'Clear',
     'get_request' => 'Get request',
     'get_report' => 'Get report',
-    'request_export_title' => 'HTTP request',
-    'copy' => 'Copy',
-    'copied' => 'Copied',
-    'close' => 'Close',
+    'copied' => 'Copied to clipboard',
+    'copy_failed' => 'Unable to copy to clipboard',
     'report_formats' => [
         'markdown' => 'Markdown',
         'bitrix' => 'Bitrix (BBCode)',

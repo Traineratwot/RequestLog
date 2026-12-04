@@ -39,7 +39,11 @@ class RequestLogResource extends Resource
     {
         $group = config('request-log.filament.navigation_group', 'Metrics');
 
-        return $group ? __($group) : null;
+        if (! $group) {
+            return null;
+        }
+
+        return $group === 'Metrics' ? __('request-log::request-log.navigation_group') : __($group);
     }
 
     public static function getNavigationSort(): ?int

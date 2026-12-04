@@ -31,7 +31,6 @@ class RequestLogServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'request-log');
-        $this->loadViewsFrom(__DIR__.'/../resources/views', 'request-log');
 
         if ($this->app->runningInConsole()) {
             $this->publishes([

@@ -2,8 +2,8 @@
 
 namespace Fandeco\RequestLog\Export;
 
-use Fandeco\RequestLog\Export\Contracts\RequestExporter;
 use Fandeco\RequestLog\Export\Contracts\ReportExporter;
+use Fandeco\RequestLog\Export\Contracts\RequestExporter;
 use Fandeco\RequestLog\Models\RequestLog;
 use InvalidArgumentException;
 

@@ -8,6 +8,7 @@ use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Js;
 
 class RequestLogExportActions
 {
@@ -17,12 +18,9 @@ class RequestLogExportActions
             ->label(__('request-log::request-log.get_request'))
             ->icon(Heroicon::CodeBracket)
             ->color('gray')
-            ->modalHeading(__('request-log::request-log.request_export_title'))
-            ->modalContent(fn (RequestLog $record) => view('request-log::export', [
-                'content' => app(RequestLogExporter::class)->request($record),
-            ]))
-            ->modalSubmitAction(false)
-            ->modalCancelActionLabel(__('request-log::request-log.close'));
+            ->alpineClickHandler(fn (RequestLog $record): string => self::copyScript(
+                app(RequestLogExporter::class)->request($record),
+            ));
     }
 
     public static function reports(): ActionGroup
@@ -37,16 +35,31 @@ class RequestLogExportActions
             ->button();
     }
 
-    private static function report(ReportFormat $format): Action
+    public static function report(ReportFormat $format): Action
     {
         return Action::make("export_{$format->value}_report")
             ->label(__("request-log::request-log.report_formats.{$format->value}"))
-            ->icon(Heroicon::DocumentText)
-            ->modalHeading(__("request-log::request-log.report_formats.{$format->value}"))
-            ->modalContent(fn (RequestLog $record) => view('request-log::export', [
-                'content' => app(RequestLogExporter::class)->report($record, $format),
-            ]))
-            ->modalSubmitAction(false)
-            ->modalCancelActionLabel(__('request-log::request-log.close'));
+            ->icon($format == ReportFormat::Markdown ? Heroicon::DocumentPlus : Heroicon::DocumentText)
+            ->alpineClickHandler(fn (RequestLog $record): string => self::copyScript(
+                app(RequestLogExporter::class)->report($record, $format),
+            ));
+    }
+
+    private static function copyScript(string $content): string
+    {
+        $content = Js::from($content);
+        $success = Js::from(__('request-log::request-log.copied'));
+        $failure = Js::from(__('request-log::request-log.copy_failed'));
+
+        return <<<JS
+            (async () => {
+                try {
+                    await window.navigator.clipboard.writeText({$content})
+                    new window.FilamentNotification().title({$success}).success().send()
+                } catch (error) {
+                    new window.FilamentNotification().title({$failure}).danger().send()
+                }
+            })()
+            JS;
     }
 }

@@ -69,6 +69,16 @@ class ContextAndMaintenanceTest extends TestCase
         self::assertContains(RequestLogResource::class, $panel->getResources());
         self::assertSame(RequestLog::class, RequestLogResource::getModel());
         self::assertInstanceOf(FilamentSchema::class, RequestLogResource::form(FilamentSchema::make()));
-        self::assertInstanceOf(Table::class, RequestLogResource::table(Table::make(app(ListRequestLogs::class))));
+
+        $table = RequestLogResource::table(Table::make(app(ListRequestLogs::class)));
+        $actions = $table->getRecordActions();
+
+        self::assertInstanceOf(Table::class, $table);
+
+        $actionNames = array_map(fn ($action) => $action->getName(), $actions);
+
+        self::assertContains('export_request', $actionNames);
+        self::assertContains('export_markdown_report', $actionNames);
+        self::assertContains('export_bitrix_report', $actionNames);
     }
 }

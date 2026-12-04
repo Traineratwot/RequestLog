@@ -195,5 +195,4 @@ class RequestLog extends Model
 
         return null;
     }
-
 }

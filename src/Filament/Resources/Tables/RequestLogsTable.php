@@ -4,11 +4,13 @@ namespace Fandeco\RequestLog\Filament\Resources\Tables;
 
 use Fandeco\RequestLog\Enums\RequestMethod;
 use Fandeco\RequestLog\Enums\RequestType;
+use Fandeco\RequestLog\Export\ReportFormat;
 use Fandeco\RequestLog\Filament\Actions\RequestLogExportActions;
 use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
+use Filament\Support\Enums\Width;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\FiltersLayout;
@@ -143,9 +145,15 @@ class RequestLogsTable
                     ->label(__('request-log::request-log.completed')),
             ], FiltersLayout::AboveContentCollapsible)
             ->recordActions([
-                ViewAction::make()->iconButton(),
-                RequestLogExportActions::request(),
-                RequestLogExportActions::reports(),
+                ViewAction::make()
+                    ->modalWidth(Width::ScreenExtraLarge)
+                    ->iconButton(),
+                RequestLogExportActions::request()
+                    ->iconButton(),
+                RequestLogExportActions::report(ReportFormat::Markdown)
+                    ->iconButton(),
+                RequestLogExportActions::report(ReportFormat::Bitrix)
+                    ->iconButton(),
             ], RecordActionsPosition::BeforeCells);
     }
 

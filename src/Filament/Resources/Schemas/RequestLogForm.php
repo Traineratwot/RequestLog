@@ -2,6 +2,8 @@
 
 namespace Fandeco\RequestLog\Filament\Resources\Schemas;
 
+use Fandeco\RequestLog\Export\ReportFormat;
+use Fandeco\RequestLog\Filament\Actions\RequestLogExportActions;
 use Fandeco\RequestLog\Models\RequestLog;
 use Filament\Forms\Components\CodeEditor;
 use Filament\Forms\Components\CodeEditor\Enums\Language;
@@ -30,6 +32,11 @@ class RequestLogForm
                             ->prefix(fn (?RequestLog $record): ?string => $record?->method?->getLabel())
                             ->prefixIcon(fn (?RequestLog $record): ?string => $record?->type?->getIcon())
                             ->prefixIconColor(fn (?RequestLog $record): ?string => $record?->type?->getColor())
+                            ->suffixActions([
+                                RequestLogExportActions::request(),
+                                RequestLogExportActions::report(ReportFormat::Markdown),
+                                RequestLogExportActions::report(ReportFormat::Bitrix),
+                            ])
                             ->disabled(),
                     ]),
                 Section::make()

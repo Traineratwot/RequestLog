@@ -83,6 +83,47 @@ RequestLog::forSubject($order, function () use ($payload): void {
 });
 ```
 
+## Экспорт запроса и отчёта
+
+Сервис `RequestLogExporter` формирует cURL-команду и отчёт по сохранённой записи:
+
+```php
+use Fandeco\RequestLog\Export\ReportFormat;
+use Fandeco\RequestLog\Export\RequestLogExporter;
+
+$exporter = app(RequestLogExporter::class);
+
+$curl = $exporter->request($requestLog);
+$markdown = $exporter->report($requestLog);
+$bitrix = $exporter->report($requestLog, ReportFormat::Bitrix);
+```
+
+Markdown используется по умолчанию. Bitrix-вариант содержит BBCode (`[B]`, `[CODE]`). Заголовки отчётов и подписи ресурса локализуются по `app.locale`; в пакет включены русский и английский переводы. Старые методы модели сохранены как прокси:
+
+```php
+$curl = $requestLog->generateCurlCommand();
+$markdown = $requestLog->generateBugReport();
+$bitrix = $requestLog->generateBugReport(ReportFormat::Bitrix);
+```
+
+В Filament у каждой записи есть кнопка **«Получить запрос»** и выпадающая кнопка **«Получить отчёт»** с вариантами Markdown и Bitrix (BBCode). Действия сразу копируют результат в буфер обмена и показывают Filament-уведомление об успехе или ошибке копирования. Они также доступны в поле URL при просмотре записи.
+
+### Замена экспортёров
+
+Экспортёр запроса реализует `Fandeco\RequestLog\Export\Contracts\RequestExporter`, экспортёр отчёта — `ReportExporter`. Оба интерфейса содержат метод `export(RequestLog $requestLog): string`.
+
+Свои классы подключаются в `config/request-log.php`:
+
+```php
+'exporters' => [
+    'request' => App\Services\RequestLog\CustomRequestExporter::class,
+    'report' => App\Services\RequestLog\CustomMarkdownReportExporter::class,
+    'bitrix_report' => App\Services\RequestLog\CustomBitrixReportExporter::class,
+],
+```
+
+Ключ `request` заменяет cURL-экспорт, `report` — Markdown по умолчанию, `bitrix_report` — BBCode-вариант.
+
 ## Входящие запросы
 
 Подключите `RequestLogMiddleware` только к нужной группе маршрутов:
@@ -162,6 +203,7 @@ use Fandeco\RequestLog\Filament\RequestLogPlugin;
 - `incoming.except` — path-паттерны Laravel, например `up` или `api/health`;
 - `outgoing.except` — URL-паттерны `Str::is()`, например `https://example.com/health*`;
 - `prune_after_days` — срок хранения, по умолчанию 30 дней; `0` отключает удаление;
+- `exporters` — классы экспорта запроса, Markdown-отчёта и Bitrix BBCode-отчёта;
 - `table`, `model`, `policy` — замена таблицы и классов расширениями приложения;
 - `binary_content_types` — content-type ответов, тела которых не сохраняются;
 - `filament` — навигация, polling и пагинация ресурса.
@@ -192,6 +234,17 @@ use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('request-log:prune')->daily();
 ```
+
+## Демо-приложение
+
+В каталоге `example` находится готовый проект Laravel 13 + Filament 5 + SQLite с панелью и демо-кнопками для входящего и исходящего запросов:
+
+```bash
+cd example
+composer run dev
+```
+
+Панель: `http://127.0.0.1:8000/admin`, логин и пароль: `admin` / `admin`. Подробности — в `example/README.md`.
 
 ## Проверка пакета
 

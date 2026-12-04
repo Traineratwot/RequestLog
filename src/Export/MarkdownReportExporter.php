@@ -15,17 +15,27 @@ class MarkdownReportExporter implements ReportExporter
         $method = $this->method($requestLog);
         $created = $requestLog->created_at?->format('Y-m-d H:i:s') ?? 'null';
 
-        return "# HTTP request report\n\n"
-            ."- **URL:** {$requestLog->url}\n"
-            ."- **Method:** {$method}\n"
-            ."- **Status code:** {$requestLog->status_code}\n"
-            ."- **Time:** {$requestLog->time}s\n"
-            ."- **Created:** {$created}\n\n"
-            ."## Request query\n\n"
+        $title = __('request-log::request-log.report_title');
+        $url = __('request-log::request-log.url');
+        $methodLabel = __('request-log::request-log.method');
+        $status = __('request-log::request-log.status_code');
+        $time = __('request-log::request-log.time');
+        $createdLabel = __('request-log::request-log.created_at');
+        $query = __('request-log::request-log.request_query');
+        $requestBody = __('request-log::request-log.request_body');
+        $responseBody = __('request-log::request-log.response_body');
+
+        return "# {$title}\n\n"
+            ."- **{$url}:** {$requestLog->url}\n"
+            ."- **{$methodLabel}:** {$method}\n"
+            ."- **{$status}:** {$requestLog->status_code}\n"
+            ."- **{$time}:** {$requestLog->time}s\n"
+            ."- **{$createdLabel}:** {$created}\n\n"
+            ."## {$query}\n\n"
             .$this->codeBlock($this->formatData($requestLog->getRequestQuery()), 'json')."\n\n"
-            ."## Request body\n\n"
+            ."## {$requestBody}\n\n"
             .$this->codeBlock($this->formatData($requestLog->getRequestBody()), 'json')."\n\n"
-            ."## Response body\n\n"
+            ."## {$responseBody}\n\n"
             .$this->codeBlock($this->formatData($requestLog->getResponseBody()), 'json');
     }
 
