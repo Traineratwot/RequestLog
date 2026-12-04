@@ -1,5 +1,6 @@
 {
     "name": "traineratwot/requestlog",
+    "version": "1.0.0",
     "description": "Incoming and outgoing HTTP request logging for Laravel, with an optional Filament panel.",
     "type": "library",
     "license": "MIT",

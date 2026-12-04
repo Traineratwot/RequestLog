@@ -1,27 +1,27 @@
 # RequestLog
 
-Composer-пакет для Laravel 11–13, который сохраняет входящие и исходящие HTTP-запросы в базу данных. Включает middleware для входящих запросов, макрос `Http::withLog()`, Eloquent-модель, команду очистки и необязательный ресурс для Filament 4 или 5.
+A Composer package for Laravel 11–13 that stores incoming and outgoing HTTP requests in a database. It includes middleware for incoming requests, an `Http::withLog()` macro, an Eloquent model, a pruning command, and an optional resource for Filament 4 or 5.
 
-## Возможности
+## Features
 
-- запись URL, query-параметров, заголовков, тел, HTTP-статуса и длительности;
-- связывание записи с любой Eloquent-моделью через polymorphic relation;
-- маскирование секретов в заголовках, JSON и form-urlencoded;
-- ограничение размера тел и пропуск бинарных ответов;
-- исключение маршрутов и URL из логирования;
-- корректная работа с `Http::fake()` и другими Guzzle/Laravel middleware;
-- независимое подключение Filament plugin;
-- очистка старых записей командой `request-log:prune`.
+- Logs URLs, query parameters, headers, bodies, HTTP status codes, and request duration.
+- Associates log entries with any Eloquent model through a polymorphic relationship.
+- Masks secrets in headers, JSON, and form-urlencoded data.
+- Limits body size and skips binary responses.
+- Excludes routes and URLs from logging.
+- Works correctly with `Http::fake()` and other Guzzle/Laravel middleware.
+- Supports the Filament plugin independently.
+- Prunes old entries with the `request-log:prune` command.
 
-Ошибка записи лога не прерывает основной HTTP-запрос: она отправляется в системный лог Laravel, а исходный ответ или исключение сохраняется.
+A logging failure does not interrupt the main HTTP request: it is written to the Laravel log, while the original response or exception is preserved.
 
-## Требования
+## Requirements
 
-- PHP 8.2+;
-- Laravel 11, 12 или 13;
-- Filament 4 или 5 только для административного ресурса.
+- PHP 8.2+
+- Laravel 11, 12, or 13
+- Filament 4 or 5, only for the admin resource
 
-## Установка
+## Installation
 
 ```bash
 composer require traineratwot/requestlog
@@ -29,9 +29,9 @@ php artisan vendor:publish --tag=request-log-config
 php artisan migrate
 ```
 
-Service provider и миграция регистрируются автоматически. Публиковать миграцию не требуется.
+The service provider and migration are registered automatically. There is no need to publish the migration.
 
-Для локальной разработки из соседнего каталога добавьте в `composer.json` приложения:
+For local development from an adjacent directory, add the following to your application's `composer.json`:
 
 ```json
 {
@@ -50,11 +50,11 @@ Service provider и миграция регистрируются автомат
 }
 ```
 
-Затем выполните `composer update traineratwot/requestlog --with-dependencies`.
+Then run `composer update traineratwot/requestlog --with-dependencies`.
 
-## Исходящие запросы
+## Outgoing Requests
 
-Вызов остаётся привычным для Laravel HTTP client:
+Usage remains familiar to anyone using the Laravel HTTP client:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -67,13 +67,13 @@ $response = Http::withLog()
     ->post('https://api.example.com/users', ['name' => 'John']);
 ```
 
-Передать связанную модель можно аргументом макроса:
+You can pass a related model as an argument to the macro:
 
 ```php
 Http::withLog($order)->post('https://api.example.com/orders', $payload);
 ```
 
-Либо через контекст, который корректно восстанавливается после вложенных вызовов:
+Alternatively, use a context that is correctly restored after nested calls:
 
 ```php
 use Traineratwot\RequestLog\Models\RequestLog;
@@ -83,9 +83,9 @@ RequestLog::forSubject($order, function () use ($payload): void {
 });
 ```
 
-## Экспорт запроса и отчёта
+## Exporting Requests and Reports
 
-Сервис `RequestLogExporter` формирует cURL-команду и отчёт по сохранённой записи:
+The `RequestLogExporter` service generates a cURL command and a report for a saved entry:
 
 ```php
 use Traineratwot\RequestLog\Export\ReportFormat;
@@ -98,7 +98,7 @@ $markdown = $exporter->report($requestLog);
 $bitrix = $exporter->report($requestLog, ReportFormat::Bitrix);
 ```
 
-Markdown используется по умолчанию. Bitrix-вариант содержит BBCode (`[B]`, `[CODE]`). Заголовки отчётов и подписи ресурса локализуются по `app.locale`; в пакет включены русский и английский переводы. Старые методы модели сохранены как прокси:
+Markdown is used by default. The Bitrix version contains BBCode (`[B]`, `[CODE]`). Report headings and resource labels are localized according to `app.locale`; the package includes Russian and English translations. The legacy model methods are retained as proxies:
 
 ```php
 $curl = $requestLog->generateCurlCommand();
@@ -106,13 +106,13 @@ $markdown = $requestLog->generateBugReport();
 $bitrix = $requestLog->generateBugReport(ReportFormat::Bitrix);
 ```
 
-В Filament у каждой записи есть кнопка **«Получить запрос»** и выпадающая кнопка **«Получить отчёт»** с вариантами Markdown и Bitrix (BBCode). Действия сразу копируют результат в буфер обмена и показывают Filament-уведомление об успехе или ошибке копирования. Они также доступны в поле URL при просмотре записи.
+In Filament, each entry has a **Get Request** button and a **Get Report** dropdown with Markdown and Bitrix (BBCode) options. These actions immediately copy the result to the clipboard and display a Filament notification indicating whether copying succeeded or failed. They are also available in the URL field when viewing an entry.
 
-### Замена экспортёров
+### Replacing Exporters
 
-Экспортёр запроса реализует `Traineratwot\RequestLog\Export\Contracts\RequestExporter`, экспортёр отчёта — `ReportExporter`. Оба интерфейса содержат метод `export(RequestLog $requestLog): string`.
+The request exporter implements `Traineratwot\RequestLog\Export\Contracts\RequestExporter`, and the report exporter implements `ReportExporter`. Both interfaces contain an `export(RequestLog $requestLog): string` method.
 
-Свои классы подключаются в `config/request-log.php`:
+Register your custom classes in `config/request-log.php`:
 
 ```php
 'exporters' => [
@@ -122,11 +122,11 @@ $bitrix = $requestLog->generateBugReport(ReportFormat::Bitrix);
 ],
 ```
 
-Ключ `request` заменяет cURL-экспорт, `report` — Markdown по умолчанию, `bitrix_report` — BBCode-вариант.
+The `request` key replaces cURL export, `report` replaces the default Markdown export, and `bitrix_report` replaces the BBCode version.
 
-## Входящие запросы
+## Incoming Requests
 
-Подключите `RequestLogMiddleware` только к нужной группе маршрутов:
+Apply `RequestLogMiddleware` only to the required route group:
 
 ```php
 use Traineratwot\RequestLog\Http\Middleware\RequestLogMiddleware;
@@ -137,7 +137,7 @@ Route::middleware(RequestLogMiddleware::class)->group(function (): void {
 });
 ```
 
-Для всех API-маршрутов добавьте middleware в `bootstrap/app.php`:
+To cover all API routes, add the middleware in `bootstrap/app.php`:
 
 ```php
 use Traineratwot\RequestLog\Http\Middleware\RequestLogMiddleware;
@@ -148,11 +148,11 @@ use Illuminate\Foundation\Configuration\Middleware;
 })
 ```
 
-Для web-группы используется `$middleware->web(...)`, а для всех запросов — `$middleware->append(...)`. Не подключайте middleware одновременно к группе и отдельному маршруту внутри неё, иначе появятся дубли записей.
+Use `$middleware->web(...)` for the web group and `$middleware->append(...)` for all requests. Do not apply the middleware to both a group and an individual route within that group, or duplicate entries will be created.
 
-## Связь с моделями
+## Model Relationships
 
-Добавьте trait в модель предметной области:
+Add the trait to your domain model:
 
 ```php
 use Traineratwot\RequestLog\Models\Concerns\HasRequestLogs;
@@ -166,11 +166,11 @@ class Order extends Model
 $logs = $order->requestLogs;
 ```
 
-Relation manager для Filament доступен как `Traineratwot\RequestLog\Filament\RelationManagers\RequestLogRelationManager`.
+The Filament relation manager is available as `Traineratwot\RequestLog\Filament\RelationManagers\RequestLogRelationManager`.
 
 ## Filament
 
-Добавьте plugin в panel provider:
+Add the plugin to your panel provider:
 
 ```php
 use Traineratwot\RequestLog\Filament\RequestLogPlugin;
@@ -180,9 +180,9 @@ use Traineratwot\RequestLog\Filament\RequestLogPlugin;
 ])
 ```
 
-Ресурс доступен по адресу `dev/request-logs` внутри панели. По умолчанию policy проверяет разрешения `ViewAny:RequestLog`, `View:RequestLog` и остальные разрешения из конфигурации. Очистка таблицы требует `ForceDeleteAny:RequestLog`.
+The resource is available at `dev/request-logs` within the panel. By default, the policy checks the `ViewAny:RequestLog` and `View:RequestLog` permissions, along with the other permissions listed in the configuration. Clearing the table requires `ForceDeleteAny:RequestLog`.
 
-Если в приложении не используется система разрешений, можно разрешить доступ всем пользователям, прошедшим аутентификацию в панели:
+If your application does not use a permission system, you can allow access to all users authenticated in the panel:
 
 ```php
 'authorization' => [
@@ -190,25 +190,25 @@ use Traineratwot\RequestLog\Filament\RequestLogPlugin;
 ],
 ```
 
-Для отключения ресурса без удаления plugin установите `request-log.filament.enabled` в `false`.
+To disable the resource without removing the plugin, set `request-log.filament.enabled` to `false`.
 
-## Конфигурация
+## Configuration
 
-Основные параметры `config/request-log.php`:
+The main options in `config/request-log.php` are:
 
-- `enabled` — общий выключатель, по умолчанию берётся из `REQUEST_LOG_ENABLED`;
-- `body_limit` — максимальный размер каждого тела в байтах, по умолчанию 20 КиБ; `null` снимает лимит, `0` заменяет любое непустое тело сообщением;
-- `capture` — независимое отключение тел запроса, тел ответа и заголовков;
-- `hidden_headers`, `hidden_body_fields` — имена значений, заменяемых на `mask`;
-- `incoming.except` — path-паттерны Laravel, например `up` или `api/health`;
-- `outgoing.except` — URL-паттерны `Str::is()`, например `https://example.com/health*`;
-- `prune_after_days` — срок хранения, по умолчанию 30 дней; `0` отключает удаление;
-- `exporters` — классы экспорта запроса, Markdown-отчёта и Bitrix BBCode-отчёта;
-- `table`, `model`, `policy` — замена таблицы и классов расширениями приложения;
-- `binary_content_types` — content-type ответов, тела которых не сохраняются;
-- `filament` — навигация, polling и пагинация ресурса.
+- `enabled` — the global switch, read from `REQUEST_LOG_ENABLED` by default;
+- `body_limit` — the maximum size of each body in bytes, 20 KiB by default; `null` removes the limit, and `0` replaces every non-empty body with a message;
+- `capture` — independently disables request bodies, response bodies, and headers;
+- `hidden_headers`, `hidden_body_fields` — names of values to replace with `mask`;
+- `incoming.except` — Laravel path patterns, such as `up` or `api/health`;
+- `outgoing.except` — URL patterns for `Str::is()`, such as `https://example.com/health*`;
+- `prune_after_days` — the retention period, 30 days by default; `0` disables pruning;
+- `exporters` — classes for exporting requests, Markdown reports, and Bitrix BBCode reports;
+- `table`, `model`, `policy` — replace the table and classes with application-specific implementations;
+- `binary_content_types` — response content types whose bodies are not stored;
+- `filament` — resource navigation, polling, and pagination.
 
-ENV-переменные:
+Environment variables:
 
 ```dotenv
 REQUEST_LOG_ENABLED=true
@@ -216,18 +216,18 @@ REQUEST_LOG_BODY_LIMIT=20480
 REQUEST_LOG_PRUNE_AFTER_DAYS=30
 ```
 
-Маскирование по умолчанию покрывает `Authorization`, cookies, API key, пароли, токены и client secret. Перед включением логирования проверьте список под форматы своего приложения: XML и произвольный текст невозможно надёжно очистить по именам полей автоматически.
+The default masking rules cover `Authorization`, cookies, API keys, passwords, tokens, and client secrets. Before enabling logging, review this list against your application's formats: XML and arbitrary text cannot be reliably sanitized automatically by field name.
 
-## Очистка старых записей
+## Pruning Old Entries
 
-Разовый запуск:
+Run manually:
 
 ```bash
 php artisan request-log:prune
 php artisan request-log:prune --chunk=500
 ```
 
-В `routes/console.php` можно добавить расписание:
+You can add a schedule in `routes/console.php`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -235,22 +235,22 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('request-log:prune')->daily();
 ```
 
-## Демо-приложение
+## Demo Application
 
-В каталоге `example` находится готовый проект Laravel 13 + Filament 5 + SQLite с панелью и демо-кнопками для входящего и исходящего запросов:
+The `example` directory contains a ready-to-use Laravel 13 + Filament 5 + SQLite project with a panel and demo buttons for incoming and outgoing requests:
 
 ```bash
 cd example
 composer run dev
 ```
 
-Панель: `http://127.0.0.1:8000/admin`, логин и пароль: `admin` / `admin`. Подробности — в `example/README.md`.
+Panel: `http://127.0.0.1:8000/admin`; username and password: `admin` / `admin`. See `example/README.md` for details.
 
-## Проверка пакета
+## Testing the Package
 
 ```bash
 composer install
 composer test
 ```
 
-Команда запускает Pint и интеграционные тесты PHPUnit/Testbench на SQLite.
+This command runs Pint and the PHPUnit/Testbench integration tests on SQLite.

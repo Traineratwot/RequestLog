@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e90d67cc854019073057694eeae3619c",
+    "content-hash": "77eef9379256278cd286badcfdc83239",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -8235,11 +8235,11 @@
         },
         {
             "name": "traineratwot/requestlog",
-            "version": "dev-master",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "..",
-                "reference": "df68a77eec500241358a0a4474d2e79e31c13368"
+                "reference": "b692f5154f9c5baed2346b5fc9facbe95c74a021"
             },
             "require": {
                 "guzzlehttp/guzzle": "^7.10|^8.0",
@@ -10858,9 +10858,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "traineratwot/requestlog": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
