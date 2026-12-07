@@ -28,6 +28,11 @@ class RequestLog extends Model
         $this->timeStart = hrtime(true);
     }
 
+    public function getConnectionName(): ?string
+    {
+        return config('request-log.connection');
+    }
+
     public function getTable(): string
     {
         return config('request-log.table', 'request_logs');

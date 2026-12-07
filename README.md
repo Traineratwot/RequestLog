@@ -204,6 +204,7 @@ The main options in `config/request-log.php` are:
 - `outgoing.except` — URL patterns for `Str::is()`, such as `https://example.com/health*`;
 - `prune_after_days` — the retention period, 30 days by default; `0` disables pruning;
 - `exporters` — classes for exporting requests, Markdown reports, and Bitrix BBCode reports;
+- `connection` — the database connection used by the migration and model; `null` uses the default connection;
 - `table`, `model`, `policy` — replace the table and classes with application-specific implementations;
 - `binary_content_types` — response content types whose bodies are not stored;
 - `filament` — resource navigation, polling, and pagination.
@@ -212,6 +213,7 @@ Environment variables:
 
 ```dotenv
 REQUEST_LOG_ENABLED=true
+REQUEST_LOG_CONNECTION=logs
 REQUEST_LOG_BODY_LIMIT=20480
 REQUEST_LOG_PRUNE_AFTER_DAYS=30
 ```

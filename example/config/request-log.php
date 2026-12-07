@@ -9,6 +9,7 @@ use Traineratwot\RequestLog\Policies\RequestLogPolicy;
 return [
     'enabled' => env('REQUEST_LOG_ENABLED', true),
 
+    'connection' => env('REQUEST_LOG_CONNECTION'),
     'table' => 'request_logs',
     'model' => RequestLog::class,
     'policy' => RequestLogPolicy::class,

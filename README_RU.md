@@ -204,6 +204,7 @@ use Traineratwot\RequestLog\Filament\RequestLogPlugin;
 - `outgoing.except` — URL-паттерны `Str::is()`, например `https://example.com/health*`;
 - `prune_after_days` — срок хранения, по умолчанию 30 дней; `0` отключает удаление;
 - `exporters` — классы экспорта запроса, Markdown-отчёта и Bitrix BBCode-отчёта;
+- `connection` — подключение к базе данных для миграции и модели; `null` использует подключение по умолчанию;
 - `table`, `model`, `policy` — замена таблицы и классов расширениями приложения;
 - `binary_content_types` — content-type ответов, тела которых не сохраняются;
 - `filament` — навигация, polling и пагинация ресурса.
@@ -212,6 +213,7 @@ ENV-переменные:
 
 ```dotenv
 REQUEST_LOG_ENABLED=true
+REQUEST_LOG_CONNECTION=logs
 REQUEST_LOG_BODY_LIMIT=20480
 REQUEST_LOG_PRUNE_AFTER_DAYS=30
 ```

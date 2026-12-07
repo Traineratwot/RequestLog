@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create(config('request-log.table', 'request_logs'), function (Blueprint $table) {
+        Schema::connection(config('request-log.connection'))->create(config('request-log.table', 'request_logs'), function (Blueprint $table) {
             $table->id();
             $table->string('type', 10)->index();
             $table->string('url')->nullable()->index();
@@ -29,6 +29,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists(config('request-log.table', 'request_logs'));
+        Schema::connection(config('request-log.connection'))->dropIfExists(config('request-log.table', 'request_logs'));
     }
 };
