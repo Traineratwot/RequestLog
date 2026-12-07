@@ -14,8 +14,9 @@ return [
     'model' => RequestLog::class,
     'policy' => RequestLogPolicy::class,
 
-    // Maximum size of each stored body in bytes. Set to null for no limit or 0 to disable bodies.
-    'body_limit' => (int) env('REQUEST_LOG_BODY_LIMIT', 20 * 1024),
+    // Maximum size of each stored body in bytes. null or 0 means no limit;
+    // -1 disables storing bodies (a non-empty body is replaced with a message saying so).
+    'body_limit' => env('REQUEST_LOG_BODY_LIMIT', 20 * 1024),
     'mask' => '********',
 
     'capture' => [
@@ -30,6 +31,10 @@ return [
         'cookie',
         'set-cookie',
         'x-api-key',
+        'x-auth-token',
+        'x-csrf-token',
+        'x-xsrf-token',
+        'php-auth-pw',
     ],
 
     'hidden_body_fields' => [
@@ -40,6 +45,8 @@ return [
         'refresh_token',
         'client_secret',
         'secret',
+        'api_key',
+        'apikey',
     ],
 
     'binary_content_types' => [
@@ -59,6 +66,8 @@ return [
 
     'outgoing' => [
         'enabled' => true,
+        // Log every request made through the Http facade, not only Http::withLog().
+        'global' => env('REQUEST_LOG_OUTGOING_GLOBAL', false),
         // URL patterns matched with Str::is(), for example: 'https://example.com/health*'.
         'except' => [],
     ],

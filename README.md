@@ -7,7 +7,7 @@ A Composer package for Laravel 11–13 that stores incoming and outgoing HTTP re
 - Logs URLs, query parameters, headers, bodies, HTTP status codes, and request duration.
 - Associates log entries with any Eloquent model through a polymorphic relationship.
 - Masks secrets in headers, JSON, and form-urlencoded data.
-- Limits body size and skips binary responses.
+- Limits body size and skips binary bodies (by content type or invalid UTF-8).
 - Excludes routes and URLs from logging.
 - Works correctly with `Http::fake()` and other Guzzle/Laravel middleware.
 - Supports the Filament plugin independently.
@@ -29,7 +29,7 @@ php artisan vendor:publish --tag=request-log-config
 php artisan migrate
 ```
 
-The service provider and migration are registered automatically. There is no need to publish the migration.
+The service provider and migration are registered automatically. There is no need to publish the migration; to customize it, run `php artisan vendor:publish --tag=request-log-migrations`.
 
 For local development from an adjacent directory, add the following to your application's `composer.json`:
 
@@ -197,16 +197,17 @@ To disable the resource without removing the plugin, set `request-log.filament.e
 The main options in `config/request-log.php` are:
 
 - `enabled` — the global switch, read from `REQUEST_LOG_ENABLED` by default;
-- `body_limit` — the maximum size of each body in bytes, 20 KiB by default; `null` removes the limit, and `0` replaces every non-empty body with a message;
+- `body_limit` — the maximum size of each body in bytes, 20 KiB by default; `null` or `0` removes the limit, and `-1` disables storing bodies: a non-empty body is replaced with a message saying that body storage is disabled;
 - `capture` — independently disables request bodies, response bodies, and headers;
-- `hidden_headers`, `hidden_body_fields` — names of values to replace with `mask`;
+- `hidden_headers`, `hidden_body_fields` — names of values to replace with `mask`; `hidden_body_fields` also applies to query parameters;
 - `incoming.except` — Laravel path patterns, such as `up` or `api/health`;
+- `outgoing.global` — log every request made through the `Http` facade, not only `Http::withLog()` (`REQUEST_LOG_OUTGOING_GLOBAL`);
 - `outgoing.except` — URL patterns for `Str::is()`, such as `https://example.com/health*`;
 - `prune_after_days` — the retention period, 30 days by default; `0` disables pruning;
 - `exporters` — classes for exporting requests, Markdown reports, and Bitrix BBCode reports;
 - `connection` — the database connection used by the migration and model; `null` uses the default connection;
 - `table`, `model`, `policy` — replace the table and classes with application-specific implementations;
-- `binary_content_types` — response content types whose bodies are not stored;
+- `binary_content_types` — request and response content types whose bodies are not stored;
 - `filament` — resource navigation, polling, and pagination.
 
 Environment variables:
@@ -215,6 +216,7 @@ Environment variables:
 REQUEST_LOG_ENABLED=true
 REQUEST_LOG_CONNECTION=logs
 REQUEST_LOG_BODY_LIMIT=20480
+REQUEST_LOG_OUTGOING_GLOBAL=false
 REQUEST_LOG_PRUNE_AFTER_DAYS=30
 ```
 

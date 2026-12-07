@@ -10,6 +10,7 @@ use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Casts\Json;
 use Traineratwot\RequestLog\Export\ReportFormat;
 use Traineratwot\RequestLog\Filament\Actions\RequestLogExportActions;
+use Traineratwot\RequestLog\Filament\Support\RequestLogDisplay;
 use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogForm
@@ -18,6 +19,7 @@ class RequestLogForm
     {
         /** @var RequestLog|null $record */
         $record = $schema->getRecord();
+        $record?->loadBodies();
         $requestBody = $record?->getRequestBody();
         $requestQuery = $record?->getRequestQuery();
         $responseBody = $record?->getResponseBody();
@@ -29,7 +31,7 @@ class RequestLogForm
                     ->schema([
                         TextInput::make('url')
                             ->label(__('request-log::request-log.url'))
-                            ->prefix(fn (?RequestLog $record): ?string => $record?->method?->getLabel())
+                            ->prefix(fn (?RequestLog $record): ?string => RequestLogDisplay::method($record))
                             ->prefixIcon(fn (?RequestLog $record): ?string => $record?->type?->getIcon())
                             ->prefixIconColor(fn (?RequestLog $record): ?string => $record?->type?->getColor())
                             ->suffixActions([
@@ -44,39 +46,56 @@ class RequestLogForm
                     ->schema([
                         TextInput::make('created_at')
                             ->label(__('request-log::request-log.created_at'))
+                            ->formatStateUsing(fn (?RequestLog $record): ?string => $record?->created_at
+                                ?->copy()
+                                ->setTimezone(config('app.timezone'))
+                                ->format('Y-m-d H:i:s'))
                             ->disabled(),
                         TextInput::make('time')
                             ->label(__('request-log::request-log.time'))
-                            ->suffix('s')
+                            ->formatStateUsing(fn (?RequestLog $record): ?string => RequestLogDisplay::time($record?->time))
+                            ->placeholder('—')
                             ->disabled(),
                         TextInput::make('status_code')
                             ->label(__('request-log::request-log.status_code'))
-                            ->prefixIcon(fn (?RequestLog $record): string => match (true) {
-                                $record?->status_code >= 200 && $record?->status_code < 300 => 'heroicon-o-check-circle',
-                                default => 'heroicon-o-exclamation-circle',
-                            })
-                            ->prefixIconColor(fn (?RequestLog $record): string => match (true) {
-                                $record?->status_code >= 200 && $record?->status_code < 300 => 'success',
-                                $record === null || $record->status_code <= 0 || $record->status_code > 399 => 'danger',
-                                $record->status_code > 299 => 'warning',
-                                default => 'primary',
-                            })
+                            ->formatStateUsing(fn (?RequestLog $record): ?string => RequestLogDisplay::status($record))
+                            ->prefixIcon(fn (?RequestLog $record): string => RequestLogDisplay::statusIcon($record))
+                            ->prefixIconColor(fn (?RequestLog $record): string => RequestLogDisplay::statusColor($record))
                             ->disabled(),
                     ]),
-                Section::make(__('request-log::request-log.request'))
-                    ->columns(3)
-                    ->schema([
-                        self::jsonEditor('request_head', $record?->request_head),
-                        self::jsonEditor('request_query', $requestQuery),
-                        self::jsonEditor('request_body', $requestBody),
-                    ]),
-                Section::make(__('request-log::request-log.response'))
-                    ->columns(2)
-                    ->schema([
-                        self::jsonEditor('response_head', $record?->response_head),
-                        self::jsonEditor('response_body', $responseBody),
-                    ]),
+                self::section('request', [
+                    'request_head' => $record?->request_head,
+                    'request_query' => $requestQuery,
+                    'request_body' => $requestBody,
+                ]),
+                self::section('response', [
+                    'response_head' => $record?->response_head,
+                    'response_body' => $responseBody,
+                ]),
             ]);
+    }
+
+    /**
+     * Empty editors are hidden, so the remaining ones share the row.
+     *
+     * @param  array<string, mixed>  $values
+     */
+    private static function section(string $name, array $values): Section
+    {
+        $filled = array_filter($values, fn (mixed $value): bool => ! self::isEmpty($value));
+
+        return Section::make(__("request-log::request-log.{$name}"))
+            ->columns(['default' => 1, 'lg' => max(1, count($filled))])
+            ->hidden($filled === [])
+            ->schema(array_map(
+                fn (string $field): CodeEditor => self::jsonEditor($field, $values[$field]),
+                array_keys($filled),
+            ));
+    }
+
+    private static function isEmpty(mixed $value): bool
+    {
+        return $value === null || $value === '' || $value === [];
     }
 
     private static function jsonEditor(string $field, mixed $value): CodeEditor

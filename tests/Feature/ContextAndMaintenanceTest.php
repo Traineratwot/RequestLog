@@ -2,6 +2,7 @@
 
 namespace Traineratwot\RequestLog\Tests\Feature;
 
+use Filament\Actions\ActionGroup;
 use Filament\Panel;
 use Filament\Schemas\Schema as FilamentSchema;
 use Filament\Tables\Table;
@@ -75,7 +76,13 @@ class ContextAndMaintenanceTest extends TestCase
 
         self::assertInstanceOf(Table::class, $table);
 
-        $actionNames = array_map(fn ($action) => $action->getName(), $actions);
+        $actionNames = [];
+
+        foreach ($actions as $action) {
+            foreach ($action instanceof ActionGroup ? $action->getFlatActions() : [$action] as $flatAction) {
+                $actionNames[] = $flatAction->getName();
+            }
+        }
 
         self::assertContains('export_request', $actionNames);
         self::assertContains('export_markdown_report', $actionNames);

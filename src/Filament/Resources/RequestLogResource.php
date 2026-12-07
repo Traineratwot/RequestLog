@@ -20,6 +20,9 @@ class RequestLogResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::DocumentArrowUp;
 
+    // Title case breaks non-English labels ("Логи Запросов").
+    protected static bool $hasTitleCaseModelLabel = false;
+
     public static function getModel(): string
     {
         return config('request-log.model', RequestLog::class);

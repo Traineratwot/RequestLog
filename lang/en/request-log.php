@@ -39,6 +39,14 @@ return [
         'output' => 'Outgoing',
     ],
     'body_limit' => 'Body was not stored because it exceeds :size.',
-    'binary_body' => 'Body was not stored because the response is binary: :type.',
+    'body_disabled' => 'Body was not stored because body storage is disabled.',
+    'binary_body' => 'Body was not stored because it is binary: :type.',
     'non_seekable_stream' => 'Body was not stored because the stream cannot be rewound.',
+    'no_response' => 'No response',
+    'export' => 'Export',
+    'units' => [
+        'lt_ms' => '< 1 ms',
+        'ms' => 'ms',
+        's' => 's',
+    ],
 ];

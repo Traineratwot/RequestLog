@@ -17,8 +17,8 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Traineratwot\RequestLog\Enums\RequestMethod;
 use Traineratwot\RequestLog\Enums\RequestType;
-use Traineratwot\RequestLog\Export\ReportFormat;
 use Traineratwot\RequestLog\Filament\Actions\RequestLogExportActions;
+use Traineratwot\RequestLog\Filament\Support\RequestLogDisplay;
 use Traineratwot\RequestLog\Models\RequestLog;
 
 class RequestLogsTable
@@ -26,14 +26,21 @@ class RequestLogsTable
     public static function table(Table $table): Table
     {
         return $table
+            // The list never loads bodies; the view modal and export actions load them per record.
+            ->modifyQueryUsing(fn (Builder $query, bool $isResolvingRecord = false): Builder => $isResolvingRecord
+                ? $query
+                : $query->withoutBodies())
             ->poll(config('request-log.filament.poll', '30s'))
             ->defaultSort('id', 'desc')
             ->paginated(config('request-log.filament.pagination', [10, 25, 50, 'all']))
             ->columns([
-                TextColumn::make('created_at')
-                    ->label(__('request-log::request-log.created_at'))
-                    ->dateTime()
-                    ->description(fn (?RequestLog $record): string => $record?->created_at?->diffForHumans() ?? '-')
+                TextColumn::make('method')
+                    ->label(__('request-log::request-log.method'))
+                    ->badge()
+                    ->state(fn (?RequestLog $record): ?string => RequestLogDisplay::method($record))
+                    ->color(fn (?RequestLog $record): string => RequestLogDisplay::methodColor($record))
+                    ->icon(fn (?RequestLog $record): ?string => $record?->type?->getIcon())
+                    ->tooltip(fn (?RequestLog $record): ?string => $record?->type?->getLabel())
                     ->toggleable(),
                 TextColumn::make('type')
                     ->label(__('request-log::request-log.type'))
@@ -41,14 +48,17 @@ class RequestLogsTable
                     ->formatStateUsing(fn (?RequestType $state): ?string => $state?->getLabel())
                     ->color(fn (?RequestType $state): ?string => $state?->getColor())
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('method')
-                    ->label(__('request-log::request-log.method'))
+                TextColumn::make('status_code')
+                    ->label(__('request-log::request-log.status_code'))
                     ->badge()
-                    ->color(fn (?RequestMethod $state): ?string => $state?->getColor())
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->state(fn (?RequestLog $record): ?string => RequestLogDisplay::status($record))
+                    ->color(fn (?RequestLog $record): string => RequestLogDisplay::statusColor($record))
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('url')
                     ->label(__('request-log::request-log.url'))
-                    ->limit(50)
+                    ->limit(60)
+                    ->wrap()
                     ->copyable()
                     ->tooltip(fn (?RequestLog $record): ?string => $record?->url)
                     ->copyableState(fn (?RequestLog $record): ?string => $record?->url)
@@ -56,36 +66,25 @@ class RequestLogsTable
                     ->toggleable(),
                 TextColumn::make('time')
                     ->label(__('request-log::request-log.time'))
-                    ->state(fn (?RequestLog $record): string => round($record?->time ?? 0, 3))
+                    ->state(fn (?RequestLog $record): ?string => RequestLogDisplay::time($record?->time))
+                    ->color(fn (?RequestLog $record): string => RequestLogDisplay::timeColor($record?->time))
+                    ->placeholder('—')
+                    ->alignEnd()
                     ->sortable()
-                    ->color(fn (?RequestLog $record): string => match (true) {
-                        ($record?->time ?? 0) <= 0 || $record?->time > 25 => 'danger',
-                        $record?->time > 15 => 'warning',
-                        $record?->time < 5 => 'success',
-                        default => 'primary',
-                    })
                     ->toggleable(),
-                TextColumn::make('status_code')
-                    ->label(__('request-log::request-log.status_code'))
-                    ->badge()
+                TextColumn::make('created_at')
+                    ->label(__('request-log::request-log.created_at'))
+                    ->since()
+                    ->dateTimeTooltip()
                     ->sortable()
-                    ->color(fn (?RequestLog $record): string => match (true) {
-                        $record?->status_code >= 200 && $record?->status_code < 300 => 'success',
-                        $record === null || $record->status_code <= 0 || $record->status_code > 399 => 'danger',
-                        $record->status_code > 299 => 'warning',
-                        default => 'primary',
-                    })
-                    ->copyable()
                     ->toggleable(),
                 IconColumn::make('completed')
                     ->label(__('request-log::request-log.completed'))
                     ->boolean()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                self::textColumn('request_body'),
                 self::textColumn('request_query'),
                 self::textColumn('request_head'),
-                self::textColumn('response_body'),
                 self::textColumn('response_head'),
             ])
             ->filters([
@@ -146,13 +145,13 @@ class RequestLogsTable
             ], FiltersLayout::AboveContentCollapsible)
             ->recordActions([
                 ViewAction::make()
+                    ->modalHeading(fn (RequestLog $record): string => RequestLogDisplay::heading($record))
                     ->modalWidth(Width::ScreenExtraLarge)
                     ->iconButton(),
                 RequestLogExportActions::request()
                     ->iconButton(),
-                RequestLogExportActions::report(ReportFormat::Markdown)
-                    ->iconButton(),
-                RequestLogExportActions::report(ReportFormat::Bitrix)
+                RequestLogExportActions::reports()
+                    ->label(__('request-log::request-log.get_report'))
                     ->iconButton(),
             ], RecordActionsPosition::BeforeCells);
     }
