@@ -89,6 +89,23 @@ RequestLog::forSubject($order, function () use ($payload): void {
 });
 ```
 
+You can also set the subject directly through Laravel Context, for example in middleware or a queued job:
+
+```php
+use Illuminate\Support\Facades\Context;
+use Illuminate\Support\Facades\Http;
+
+Context::addHidden('request-log.subject', $order);
+
+try {
+    Http::withLog()->post('https://api.example.com/orders', $payload);
+} finally {
+    Context::forgetHidden('request-log.subject');
+}
+```
+
+The package reads this value with `Context::getHidden()`. Using `Context::add('request-log.subject', $order)` instead will **not** associate the request log with the model. Prefer `RequestLog::forSubject()` where possible: it restores the previous subject after the callback, including nested calls. An explicitly passed model, `Http::withLog($order)`, takes precedence over the context subject.
+
 ## Exporting Requests and Reports
 
 The `RequestLogExporter` service generates a cURL command and a report for a saved entry:

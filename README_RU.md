@@ -89,6 +89,23 @@ RequestLog::forSubject($order, function () use ($payload): void {
 });
 ```
 
+Также можно задать связанную модель напрямую через Laravel Context, например в middleware или queued job:
+
+```php
+use Illuminate\Support\Facades\Context;
+use Illuminate\Support\Facades\Http;
+
+Context::addHidden('request-log.subject', $order);
+
+try {
+    Http::withLog()->post('https://api.example.com/orders', $payload);
+} finally {
+    Context::forgetHidden('request-log.subject');
+}
+```
+
+Пакет читает это значение через `Context::getHidden()`. Вариант `Context::add('request-log.subject', $order)` **не свяжет** запись лога с моделью. По возможности используйте `RequestLog::forSubject()`: он восстанавливает предыдущую модель после callback, в том числе при вложенных вызовах. Модель, переданная явно через `Http::withLog($order)`, имеет приоритет над моделью из контекста.
+
 ## Экспорт запроса и отчёта
 
 Сервис `RequestLogExporter` формирует cURL-команду и отчёт по сохранённой записи:
