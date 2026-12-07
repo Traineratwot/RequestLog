@@ -8,7 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::connection(config('request-log.connection'))->create(config('request-log.table', 'request_logs'), function (Blueprint $table) {
+        $schema = Schema::connection(config('request-log.connection'));
+        $tableName = config('request-log.table', 'request_logs');
+
+        if ($schema->hasTable($tableName)) {
+            return;
+        }
+
+        $schema->create($tableName, function (Blueprint $table) {
             $table->id();
             $table->string('type', 10)->index();
             $table->string('url')->nullable()->index();

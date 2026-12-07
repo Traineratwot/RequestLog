@@ -31,6 +31,12 @@ php artisan migrate
 
 The service provider and migration are registered automatically. There is no need to publish the migration; to customize it, run `php artisan vendor:publish --tag=request-log-migrations`.
 
+### Existing Tables
+
+If the `request_logs` table (or the table configured in `request-log.table`) was already created by another migration, the package migration skips creating it. The existing schema is not validated or upgraded automatically.
+
+For legacy tables, check the `status_code` type: the current package migration defines it as a nullable unsigned small integer. If the column is a `varchar`, convert it to a numeric type in a separate application migration. Otherwise, the status range filters may compare codes as strings; for example, `'50' >= '400'` evaluates to true. Back up the table and ensure that existing values are numeric or `NULL` before converting the column.
+
 For local development from an adjacent directory, add the following to your application's `composer.json`:
 
 ```json
