@@ -4,6 +4,7 @@ namespace Traineratwot\RequestLog\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
@@ -36,7 +37,7 @@ class RequestLogMiddleware
                 RequestType::Input,
                 $request->fullUrl(),
                 $request->method(),
-                $request->getContent(),
+                $this->body($request),
                 $request->headers->all(),
             );
         } catch (Throwable $exception) {
@@ -67,6 +68,39 @@ class RequestLogMiddleware
         }
 
         return $response;
+    }
+
+    /**
+     * PHP consumes multipart bodies into $_POST/$_FILES, leaving getContent() empty,
+     * so form fields and file metadata are logged instead.
+     */
+    private function body(Request $request): mixed
+    {
+        $content = $request->getContent();
+
+        if ($content !== '' || ($request->request->count() === 0 && $request->files->count() === 0)) {
+            return $content;
+        }
+
+        return array_replace_recursive(
+            $request->request->all(),
+            $this->describeFiles($request->allFiles()),
+        );
+    }
+
+    private function describeFiles(array $files): array
+    {
+        return array_map(function (mixed $file): mixed {
+            if (is_array($file)) {
+                return $this->describeFiles($file);
+            }
+
+            if ($file instanceof UploadedFile) {
+                return sprintf('[file: %s, %s, %d B]', $file->getClientOriginalName(), $file->getClientMimeType(), $file->getSize());
+            }
+
+            return null;
+        }, $files);
     }
 
     private function shouldLog(Request $request): bool

@@ -17,7 +17,7 @@ trait FormatsLogData
             return (string) $data;
         }
 
-        return $data ?: 'null';
+        return $data === null || $data === '' ? 'null' : (string) $data;
     }
 
     private function method(RequestLog $requestLog): string

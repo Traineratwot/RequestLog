@@ -37,6 +37,10 @@ class RequestLogServiceProvider extends ServiceProvider
                 __DIR__.'/../config/request-log.php' => config_path('request-log.php'),
             ], 'request-log-config');
 
+            $this->publishes([
+                __DIR__.'/../database/migrations' => database_path('migrations'),
+            ], 'request-log-migrations');
+
             $this->commands(PruneRequestLogsCommand::class);
         }
 
@@ -45,9 +49,16 @@ class RequestLogServiceProvider extends ServiceProvider
             config('request-log.policy', Policies\RequestLogPolicy::class),
         );
 
+        if (config('request-log.outgoing.global', false)) {
+            Http::globalMiddleware(app(OutgoingRequestLogger::class));
+        }
+
         if (! Http::hasMacro('withLog')) {
             Http::macro('withLog', function (?Model $subject = null): PendingRequest {
-                $request = Http::withMiddleware(app(OutgoingRequestLogger::class));
+                // With global logging the middleware is already registered for every request.
+                $request = config('request-log.outgoing.global', false)
+                    ? Http::withOptions([])
+                    : Http::withMiddleware(app(OutgoingRequestLogger::class));
 
                 if ($subject) {
                     $request->withOptions(['request_log' => ['subject' => $subject]]);

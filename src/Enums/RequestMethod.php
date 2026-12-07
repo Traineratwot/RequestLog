@@ -12,6 +12,8 @@ enum RequestMethod: string
     case OPTIONS = 'OPTIONS';
     case HEAD = 'HEAD';
     case PURGE = 'PURGE';
+    case TRACE = 'TRACE';
+    case CONNECT = 'CONNECT';
 
     public function getLabel(): string
     {

@@ -10,6 +10,8 @@ class CurlRequestExporter implements RequestExporter
 {
     use FormatsLogData;
 
+    private const SKIPPED_HEADERS = ['content-length', 'host', 'transfer-encoding'];
+
     public function export(RequestLog $requestLog): string
     {
         $url = $requestLog->url;
@@ -21,19 +23,18 @@ class CurlRequestExporter implements RequestExporter
         $curl = 'curl -X '.escapeshellarg($this->method($requestLog)).' --url '.escapeshellarg($url);
 
         foreach ($requestLog->request_head ?? [] as $header => $values) {
+            // curl computes these itself; a stale Content-Length makes it hang or truncate the body.
+            if (in_array(strtolower((string) $header), self::SKIPPED_HEADERS, true)) {
+                continue;
+            }
+
             foreach (is_array($values) ? $values : [$values] as $value) {
                 $curl .= " \\\n  -H ".escapeshellarg($header.': '.$value);
             }
         }
 
-        if ($requestLog->request_body) {
-            $body = $requestLog->request_body;
-
-            if (json_validate($body)) {
-                $body = json_encode(json_decode($body, true));
-            }
-
-            $curl .= " \\\n  --data-raw ".escapeshellarg($body);
+        if ($requestLog->request_body !== null && $requestLog->request_body !== '') {
+            $curl .= " \\\n  --data-raw ".escapeshellarg($requestLog->request_body);
         }
 
         return $curl;

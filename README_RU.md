@@ -7,7 +7,7 @@ Composer-пакет для Laravel 11–13, который сохраняет в
 - запись URL, query-параметров, заголовков, тел, HTTP-статуса и длительности;
 - связывание записи с любой Eloquent-моделью через polymorphic relation;
 - маскирование секретов в заголовках, JSON и form-urlencoded;
-- ограничение размера тел и пропуск бинарных ответов;
+- ограничение размера тел и пропуск бинарных тел (по content-type или невалидному UTF-8);
 - исключение маршрутов и URL из логирования;
 - корректная работа с `Http::fake()` и другими Guzzle/Laravel middleware;
 - независимое подключение Filament plugin;
@@ -29,7 +29,7 @@ php artisan vendor:publish --tag=request-log-config
 php artisan migrate
 ```
 
-Service provider и миграция регистрируются автоматически. Публиковать миграцию не требуется.
+Service provider и миграция регистрируются автоматически. Публиковать миграцию не требуется; чтобы изменить её, выполните `php artisan vendor:publish --tag=request-log-migrations`.
 
 Для локальной разработки из соседнего каталога добавьте в `composer.json` приложения:
 
@@ -197,16 +197,17 @@ use Traineratwot\RequestLog\Filament\RequestLogPlugin;
 Основные параметры `config/request-log.php`:
 
 - `enabled` — общий выключатель, по умолчанию берётся из `REQUEST_LOG_ENABLED`;
-- `body_limit` — максимальный размер каждого тела в байтах, по умолчанию 20 КиБ; `null` снимает лимит, `0` заменяет любое непустое тело сообщением;
+- `body_limit` — максимальный размер каждого тела в байтах, по умолчанию 20 КиБ; `null` или `0` снимает лимит, `-1` отключает сохранение тел: непустое тело заменяется сообщением о том, что сохранение тел отключено;
 - `capture` — независимое отключение тел запроса, тел ответа и заголовков;
-- `hidden_headers`, `hidden_body_fields` — имена значений, заменяемых на `mask`;
+- `hidden_headers`, `hidden_body_fields` — имена значений, заменяемых на `mask`; `hidden_body_fields` применяется и к query-параметрам;
 - `incoming.except` — path-паттерны Laravel, например `up` или `api/health`;
+- `outgoing.global` — логировать все запросы через фасад `Http`, а не только `Http::withLog()` (`REQUEST_LOG_OUTGOING_GLOBAL`);
 - `outgoing.except` — URL-паттерны `Str::is()`, например `https://example.com/health*`;
 - `prune_after_days` — срок хранения, по умолчанию 30 дней; `0` отключает удаление;
 - `exporters` — классы экспорта запроса, Markdown-отчёта и Bitrix BBCode-отчёта;
 - `connection` — подключение к базе данных для миграции и модели; `null` использует подключение по умолчанию;
 - `table`, `model`, `policy` — замена таблицы и классов расширениями приложения;
-- `binary_content_types` — content-type ответов, тела которых не сохраняются;
+- `binary_content_types` — content-type запросов и ответов, тела которых не сохраняются;
 - `filament` — навигация, polling и пагинация ресурса.
 
 ENV-переменные:
@@ -215,6 +216,7 @@ ENV-переменные:
 REQUEST_LOG_ENABLED=true
 REQUEST_LOG_CONNECTION=logs
 REQUEST_LOG_BODY_LIMIT=20480
+REQUEST_LOG_OUTGOING_GLOBAL=false
 REQUEST_LOG_PRUNE_AFTER_DAYS=30
 ```
 

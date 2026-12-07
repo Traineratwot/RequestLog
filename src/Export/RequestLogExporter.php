@@ -16,7 +16,7 @@ class RequestLogExporter
             RequestExporter::class,
         );
 
-        return $exporter->export($requestLog);
+        return $exporter->export($requestLog->loadBodies());
     }
 
     public function report(RequestLog $requestLog, ReportFormat $format = ReportFormat::Markdown): string
@@ -27,7 +27,7 @@ class RequestLogExporter
             ReportExporter::class,
         );
 
-        return $exporter->export($requestLog);
+        return $exporter->export($requestLog->loadBodies());
     }
 
     private function resolve(string $class, string $contract): RequestExporter|ReportExporter

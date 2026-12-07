@@ -91,7 +91,7 @@ class OutgoingRequestTest extends TestCase
         Http::withLog()->get('https://example.com/image');
 
         self::assertSame(
-            'Body was not stored because the response is binary: image/png.',
+            'Body was not stored because it is binary: image/png.',
             RequestLog::query()->sole()->response_body,
         );
     }
